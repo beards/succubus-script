@@ -282,7 +282,7 @@ $('cpPng').addEventListener('click', async () => {
 // Glyphs -> English
 let dec = [];
 function decode(){
-  render(dec, $('decIn'), '點上方鍵盤或貼上盧恩字母');
+  render(dec, $('decIn'), '點上方鍵盤或貼上夢魔語字母');
   $('decOut').textContent = dec.join('');
 }
 $('kbd').innerHTML = LETTERS.map(L=>`<button data-l="${L}" aria-label="${L}">${svg(L)}<small>${L}</small></button>`).join('');
