@@ -71,7 +71,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:c
 <main>
   <div class="board" role="img" aria-label="夢魔語 26 字母對照表">
     <div class="chart" id="chart"></div>
-    <p class="note">淡色底的 <span>K、Q、S、V、X</span> 是自創字形，其中 K、Q、V、X 沒有 Unicode 對應字元（S 借用希臘字母 Σ）。注意 F／V 只差在分支數（2 條 vs 3 條），Y／Z 則是上下顛倒。</p>
+    <p class="note">淡色底的 <span>K、Q、S、V</span> 是自創字形，其中 K、Q、V 沒有 Unicode 對應字元（S 借用希臘字母 Σ，X 對應盧恩字母 ᛪ）。注意 F／V 只差在分支數（2 條 vs 3 條），Y／Z 則是上下顛倒。</p>
   </div>
 
   <div class="grid">
@@ -139,17 +139,17 @@ const G = {
   U:['M16 86V12L46 30V86'],
   V:['M16 10V86','M16 36Q28 28 30 10','M16 54Q38 44 42 12','M16 72Q48 60 52 18'],
   W:['M20 10V86','M20 10L44 28L20 46'],
-  X:['M28 10L26 38','M16 24L42 20','M26 38L38 50L70 46','M66 46L44 90','M44 70L66 66'],
+  X:['M20 8V40','M8 22L34 20','M20 40L44 56','M44 56L42 88','M30 68L56 66'],
   Y:['M32 10V86','M14 86Q14 56 32 56Q50 56 50 86'],
   Z:['M32 10V86','M32 54L14 20','M32 54L50 20']
 };
-// X is wider than the others; viewBox width per letter.
-const W = {X:76};
-// Unicode code points: Elder Futhark runes, plus Greek Sigma for S. K/Q/V/X have none.
-const U = {A:'ᚨ',B:'ᛒ',C:'ᚲ',D:'ᛞ',E:'ᛖ',F:'ᚠ',G:'ᚷ',H:'ᚺ',I:'ᛁ',J:'ᛃ',L:'ᛚ',M:'ᛗ',N:'ᚾ',O:'ᛟ',P:'ᛈ',R:'ᚱ',S:'Σ',T:'ᛏ',U:'ᚢ',W:'ᚹ',Y:'ᛦ',Z:'ᛉ'};
+// viewBox width per letter, when not 64.
+const W = {};
+// Unicode code points: runes (X is U+16EA RUNIC LETTER X), plus Greek Sigma for S. K/Q/V have none.
+const U = {A:'ᚨ',B:'ᛒ',C:'ᚲ',D:'ᛞ',E:'ᛖ',F:'ᚠ',G:'ᚷ',H:'ᚺ',I:'ᛁ',J:'ᛃ',L:'ᛚ',M:'ᛗ',N:'ᚾ',O:'ᛟ',P:'ᛈ',R:'ᚱ',S:'Σ',T:'ᛏ',U:'ᚢ',W:'ᚹ',X:'ᛪ',Y:'ᛦ',Z:'ᛉ'};
 const FROM_U = Object.fromEntries(Object.entries(U).map(([k,v])=>[v,k]));
 Object.assign(FROM_U,{'ᚻ':'H','∑':'S','σ':'S','ᛩ':'Q'});
-const INVENTED = 'KQSVX';
+const INVENTED = 'KQSV';
 const LETTERS = Object.keys(G);
 
 const svg = (L, cls='g') => `<svg class="${cls}" viewBox="0 0 ${W[L]||64} 96" aria-label="${L}">${G[L].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
