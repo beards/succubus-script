@@ -13,4 +13,4 @@ It is a single self-contained `index.html`: no build step, no network dependenci
 
 ## License
 
-Released into the public domain under [The Unlicense](LICENSE).
+Licensed under [MIT No Attribution (MIT-0)](LICENSE).
