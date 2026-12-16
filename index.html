@@ -46,7 +46,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .kbd button:hover{background:#ffffff1f}
 .kbd button svg{width:26px;height:39px}
 .kbd button small{font-size:13px;color:var(--dim);line-height:1}
-.kbd.nohint small{visibility:hidden}
+.kbd.nohint small{display:none}
+.kbd.nohint button{height:52px}
 .vocab-h{margin:28px 0 12px}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px 18px;margin:0;padding:18px;list-style:none}
 .vocab li{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #ffffff22;border-radius:8px;background:#ffffff08}
@@ -97,9 +98,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <h2>夢魔語 → 英文</h2>
       <div class="row" style="justify-content:space-between">
         <label style="margin:0">點符號鍵盤組字</label>
-        <label class="check"><input type="checkbox" id="hint" checked>顯示字母提示</label>
+        <label class="check"><input type="checkbox" id="hint">顯示字母提示</label>
       </div>
-      <div class="board kbd" id="kbd"></div>
+      <div class="board kbd nohint" id="kbd"></div>
       <div class="row">
         <button id="kSpace">空白</button>
         <button id="kBack">⌫ 退格</button>
