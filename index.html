@@ -14,7 +14,8 @@ header,main{max-width:1240px;margin:0 auto;padding:0 16px}
 header{padding-top:28px}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px}
 h2{font-size:22px;margin:0 0 12px}
-.lede{margin:0 0 20px;max-width:70ch;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.lede{margin:0 0 20px;white-space:nowrap;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.lede a{color:var(--accent)}
 .board{background:radial-gradient(ellipse at 30% 20%,#2a4d36,var(--board) 60%,var(--board2));border:12px solid var(--wood);border-radius:6px;box-shadow:inset 0 0 40px #0008,0 6px 18px #0003;color:var(--chalk);padding:18px}
 svg.g{display:block;fill:none;stroke:var(--chalk);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalk)}
 .chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px 10px}
@@ -61,7 +62,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <header>
   <h1>夢魔語翻譯機</h1>
-  <p class="lede">奈奈在台上用粉筆教的「夢魔語」字母表：每個拉丁字母對應一個像盧恩文字的符號。上面是完整對照表，下面可以英文 ⇄ 夢魔語雙向翻譯。</p>
+  <p class="lede"><a href="https://www.youtube.com/watch?v=v2Qkctat_fY" target="_blank" rel="noopener">奈奈在台上用粉筆教的</a>「夢魔語」字母表：上面是完整對照表，下面可以英文 ⇄ 夢魔語雙向翻譯。</p>
 </header>
 
 <main>
