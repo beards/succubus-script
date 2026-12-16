@@ -71,7 +71,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:c
 <main>
   <div class="board" role="img" aria-label="夢魔語 26 字母對照表">
     <div class="chart" id="chart"></div>
-    <p class="note">淡色底的 <span>K、Q、S、V</span> 是手寫變體，長得和標準盧恩字母不同；Unicode 對應為 Q ᛩ、S ᛊ、V ᚡ、X ᛪ，只有 K 沒有對應字元。注意 F／V 只差在分支數（2 條 vs 3 條），Y／Z 則是上下顛倒。</p>
+    <p class="note">淡色底的 <span>K、Q、S、V</span> 是手寫變體，長得和標準盧恩字母不同；Unicode 對應為 K ᛕ、Q ᛩ、S ᛊ、V ᚡ（X 為 ᛪ），26 個字母都能複製成 Unicode 文字。注意 F／V 只差在分支數（2 條 vs 3 條），Y／Z 則是上下顛倒。</p>
   </div>
 
   <div class="grid">
@@ -145,8 +145,8 @@ const G = {
 };
 // viewBox width per letter, when not 64.
 const W = {};
-// Unicode code points: runes (Q U+16E9, S U+16CA, V U+16A1, X U+16EA). K has none.
-const U = {A:'ᚨ',B:'ᛒ',C:'ᚲ',D:'ᛞ',E:'ᛖ',F:'ᚠ',G:'ᚷ',H:'ᚺ',I:'ᛁ',J:'ᛃ',L:'ᛚ',M:'ᛗ',N:'ᚾ',O:'ᛟ',P:'ᛈ',Q:'ᛩ',R:'ᚱ',S:'ᛊ',T:'ᛏ',U:'ᚢ',V:'ᚡ',W:'ᚹ',X:'ᛪ',Y:'ᛦ',Z:'ᛉ'};
+// Unicode code points: runes (K U+16D5, Q U+16E9, S U+16CA, V U+16A1, X U+16EA).
+const U = {A:'ᚨ',B:'ᛒ',C:'ᚲ',D:'ᛞ',E:'ᛖ',F:'ᚠ',G:'ᚷ',H:'ᚺ',I:'ᛁ',J:'ᛃ',K:'ᛕ',L:'ᛚ',M:'ᛗ',N:'ᚾ',O:'ᛟ',P:'ᛈ',Q:'ᛩ',R:'ᚱ',S:'ᛊ',T:'ᛏ',U:'ᚢ',V:'ᚡ',W:'ᚹ',X:'ᛪ',Y:'ᛦ',Z:'ᛉ'};
 const FROM_U = Object.fromEntries(Object.entries(U).map(([k,v])=>[v,k]));
 Object.assign(FROM_U,{'ᚻ':'H','Σ':'S','∑':'S','σ':'S'});
 const INVENTED = 'KQSV';
