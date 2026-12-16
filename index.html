@@ -181,7 +181,10 @@ const FROM_U = Object.fromEntries(Object.entries(U).map(([k,v])=>[v,k]));
 Object.assign(FROM_U,{'ᚻ':'H','Σ':'S','∑':'S','σ':'S'});
 const LETTERS = Object.keys(G);
 
-const svg = (L, cls='g') => `<svg class="${cls}" viewBox="0 0 ${W[L]||64} 96" aria-label="${L}">${G[L].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+// The invisible box gives every glyph a non-zero bounding box: a lone vertical stroke
+// (I) has zero width, and WebKit then drops the element when the #ink filter applies.
+const box = L => `<rect width="${W[L]||64}" height="96" fill="none" stroke="none"/>`;
+const svg = (L, cls='g') => `<svg class="${cls}" viewBox="0 0 ${W[L]||64} 96" aria-label="${L}">${box(L)}${G[L].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 const esc = s => s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const $ = id => document.getElementById(id);
 
@@ -193,7 +196,7 @@ const VOCAB = [
   ['你好','grass'], ['對人的尊稱','beach'], ['再見','bye beach'], ['對不起','fuck'], ['謝謝','khi si'],
   ['親親我','uma'], ['新手','potato'], ['萬用財富祝福咒','give me your money'], ['下課囉','get the fuck out'],
 ];
-const bare = L => `<svg class="g" viewBox="0 0 ${W[L]||64} 96" aria-hidden="true">${G[L].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+const bare = L => `<svg class="g" viewBox="0 0 ${W[L]||64} 96" aria-hidden="true">${box(L)}${G[L].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 $('vocab').innerHTML = VOCAB.map(([mean, spell]) =>
   `<li><button type="button" class="vcard" aria-label="${esc(mean)}（複製夢魔語）"><span class="top"><span class="mean">${esc(mean)}</span><span class="done" aria-hidden="true">已複製</span></span><span class="glyphs" aria-hidden="true">${
     spell.toUpperCase().split(' ').map(w=>`<span class="word">${[...w].map(bare).join('')}</span>`).join('')
