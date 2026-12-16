@@ -47,6 +47,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .kbd button svg{width:26px;height:39px}
 .kbd button small{font-size:13px;color:var(--dim);line-height:1}
 .kbd.nohint small{visibility:hidden}
+.vocab-h{margin:28px 0 12px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px 18px;margin:0;padding:18px;list-style:none}
+.vocab li{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #ffffff22;border-radius:8px;background:#ffffff08}
+.vocab .mean{font-size:17px;font-weight:600;color:var(--chalk)}
+.vocab .glyphs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 0}
+.vocab .word svg{width:24px;height:36px}
 .check{display:flex;align-items:center;gap:8px;font-weight:400;margin:0}
 .check input{width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -69,6 +75,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <div class="board" role="img" aria-label="夢魔語 26 字母對照表">
     <div class="chart" id="chart"></div>
   </div>
+
+  <h2 class="vocab-h">直播教過的單字</h2>
+  <ul class="board vocab" id="vocab"></ul>
 
   <div class="grid">
     <section class="panel">
@@ -152,6 +161,17 @@ const $ = id => document.getElementById(id);
 
 // Chart
 $('chart').innerHTML = LETTERS.map(L=>`<div class="cell"><b>${L}</b><i>→</i>${svg(L)}</div>`).join('');
+
+// Vocabulary taught on stream: meaning + spelling shown only as glyphs (no Latin anywhere in the DOM text or labels).
+const VOCAB = [
+  ['你好','grass'], ['對人的尊稱','beach'], ['再見','bye beach'], ['對不起','fuck'], ['謝謝','khi si'],
+  ['親親我','uma'], ['新手','potato'], ['萬用財富祝福咒','give me your money'], ['下課囉','get the fuck out'],
+];
+const bare = L => `<svg class="g" viewBox="0 0 ${W[L]||64} 96" aria-hidden="true">${G[L].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+$('vocab').innerHTML = VOCAB.map(([mean, spell]) =>
+  `<li><span class="mean">${esc(mean)}</span><span class="glyphs" aria-hidden="true">${
+    spell.toUpperCase().split(' ').map(w=>`<span class="word">${[...w].map(bare).join('')}</span>`).join('')
+  }</span></li>`).join('');
 
 // Render a token list (letters A-Z become glyphs, everything else literal) into a board.
 function render(tokens, el, empty){
