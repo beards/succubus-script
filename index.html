@@ -70,6 +70,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .vocab .done{font-size:13px;color:var(--gold);opacity:0;transition:opacity .2s}
 .vocab .vcard.copied .done{opacity:1}
 .vocab .vcard.copied{border-color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .vocab .mean{font-size:17px;font-weight:600;color:var(--pink);letter-spacing:.06em}
 .vocab .glyphs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 0}
 .vocab .word svg{width:24px;height:36px}
@@ -102,7 +103,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
   <h2 class="vocab-h orn">常用詞彙</h2>
   <ul class="board vocab" id="vocab"></ul>
-  <p class="msg" id="vocabMsg" role="status" style="text-align:center"></p>
+  <p class="sr-only" id="vocabMsg" role="status"></p>
 
   <div class="grid">
     <section class="panel">
@@ -199,9 +200,11 @@ $('vocab').innerHTML = VOCAB.map(([mean, spell]) =>
   }</span></button></li>`).join('');
 // Each card copies its rune text, using the same mapping as the translator's Unicode copy.
 $('vocab').querySelectorAll('button.vcard').forEach((b, i) => b.addEventListener('click', async () => {
+  let ok = true;
   try{ await navigator.clipboard.writeText([...VOCAB[i][1].toUpperCase()].map(c=>U[c]||c).join('')); }
-  catch(e){ $('vocabMsg').textContent = '瀏覽器不允許寫入剪貼簿。'; return; }
-  $('vocabMsg').textContent = `已複製「${VOCAB[i][0]}」。`;
+  catch(e){ ok = false; }
+  b.querySelector('.done').textContent = ok ? '已複製' : '無法複製';
+  $('vocabMsg').textContent = ok ? `已複製「${VOCAB[i][0]}」。` : '瀏覽器不允許寫入剪貼簿。';
   b.classList.add('copied'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('copied'), 1400);
 }));
 
